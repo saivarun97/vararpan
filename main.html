@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpitha &amp; Sai Varun — March 14, 2027</title>
+
+  <!-- Google Fonts: Cormorant Garamond (romantic serif) & Montserrat (clean sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration for Muted Eucalyptus, Warm Ivory & Dusty Terracotta Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            eucalyptus: '#D7E2DA',
+            eucalyptusDeep: '#6D8576',
+            terracotta: '#DFC5BC',
+            terracottaDeep: '#9E6E62',
+            mist: '#E6ECE8',
+            slateInk: '#2B3531',
+            slateMuted: '#57655F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base smooth scrolling and soft pastel background with crisp contrast */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F4EE;
+      color: #2B3531;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 12% 18%, rgba(215, 226, 218, 0.65), transparent 48%),
+                  radial-gradient(circle at 88% 22%, rgba(223, 197, 188, 0.45), transparent 48%),
+                  radial-gradient(circle at 50% 90%, rgba(215, 226, 218, 0.5), transparent 55%),
+                  #F7F4EE;
+    }
+
+    /* Subtle floating petal animation */
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(105vh) translateX(35px) rotate(300deg);
+        opacity: 0;
+      }
+    }
+
+    .petal {
+      position: fixed;
+      top: -5%;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatPetal linear infinite;
+    }
+
+    /* Gentle fade-in entrance */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.15s; opacity: 0; }
+    .delay-200 { animation-delay: 0.3s; opacity: 0; }
+    .delay-300 { animation-delay: 0.45s; opacity: 0; }
+
+    /* Elevated pastel card with clear, refined border contrast */
+    .pastel-card {
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(109, 133, 118, 0.28);
+      box-shadow: 0 18px 40px -15px rgba(43, 53, 49, 0.1);
+    }
+
+    /* Custom subtle botanical divider */
+    .botanical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .botanical-divider::before,
+    .botanical-divider::after {
+      content: "";
+      height: 1px;
+      width: 4.5rem;
+      background: linear-gradient(90deg, transparent, #9E6E62, transparent);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-eucalyptus selection:text-slateInk min-h-screen flex flex-col justify-between relative">
+
+  <!-- Ambient Floating Petals Container -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- Top Decorative Botanical Corner Accent (Left) -->
+  <svg class="fixed top-0 left-0 w-40 sm:w-60 h-auto text-eucalyptusDeep/35 pointer-events-none z-0" viewBox="0 0 200 200" fill="none">
+    <path d="M-10,20 C40,25 75,65 85,125 C60,115 30,85 20,45" stroke="currentColor" stroke-width="1.2" fill="rgba(215,226,218,0.4)"/>
+    <path d="M25,-10 C35,40 70,75 130,85 C115,60 85,30 45,20" stroke="currentColor" stroke-width="1.2" fill="rgba(223,197,188,0.3)"/>
+    <circle cx="88" cy="128" r="2.5" fill="#9E6E62" opacity="0.65"/>
+    <circle cx="133" cy="88" r="2.5" fill="#6D8576" opacity="0.65"/>
+  </svg>
+
+  <!-- Bottom Decorative Botanical Corner Accent (Right) -->
+  <svg class="fixed bottom-0 right-0 w-40 sm:w-60 h-auto text-terracottaDeep/35 pointer-events-none z-0 rotate-180" viewBox="0 0 200 200" fill="none">
+    <path d="M-10,20 C40,25 75,65 85,125 C60,115 30,85 20,45" stroke="currentColor" stroke-width="1.2" fill="rgba(223,197,188,0.35)"/>
+    <path d="M25,-10 C35,40 70,75 130,85 C115,60 85,30 45,20" stroke="currentColor" stroke-width="1.2" fill="rgba(215,226,218,0.4)"/>
+  </svg>
+
+  <!-- Main Single-Screen Centered Wrapper -->
+  <main class="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 my-auto py-8 sm:py-10 flex flex-col items-center text-center gap-7 sm:gap-9">
+
+    <!-- 1. Hero Header Section with Couple Names -->
+    <header class="animate-fade-up flex flex-col items-center max-w-2xl">
+      <span class="uppercase tracking-[0.28em] text-[11px] sm:text-xs text-terracottaDeep font-medium mb-3">
+        Together With Their Families
+      </span>
+
+      <h1 id="couple-title" contenteditable="true" spellcheck="false" title="Click to customize names if desired"
+          class="font-serif text-4xl sm:text-6xl md:text-[64px] font-medium text-slateInk tracking-tight leading-tight outline-none focus:bg-eucalyptus/35 rounded-2xl px-4 py-1 transition-colors cursor-text">
+        Arpitha <span class="font-normal italic text-terracottaDeep mx-1">&amp;</span> Sai Varun
+      </h1>
+
+      <!-- Subtle Botanical & Rings Divider -->
+      <div class="botanical-divider my-4" aria-hidden="true">
+        <svg class="w-7 h-7 text-eucalyptusDeep" viewBox="0 0 32 32" fill="none">
+          <circle cx="13" cy="17" r="5.5" stroke="#9E6E62" stroke-width="1.3" />
+          <circle cx="19" cy="17" r="5.5" stroke="#6D8576" stroke-width="1.3" />
+          <path d="M19 9.5L20.5 7.5M19 9.5L17.5 7.5" stroke="#9E6E62" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- 2. Live Countdown Timer Section -->
+    <section aria-label="Wedding Countdown Timer" class="w-full animate-fade-up delay-100">
+      <div id="countdown-wrapper" class="pastel-card rounded-3xl p-6 sm:p-9 transition-all duration-500">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-slateMuted mb-6 font-medium">
+          Counting Down Until Our Sacred Vows
+        </p>
+
+        <!-- Active Timer Grid with High-Contrast Pastel Tones -->
+        <div id="timer-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+          <!-- Days -->
+          <div class="rounded-2xl bg-eucalyptus/55 border border-eucalyptusDeep/30 py-4 sm:py-6 px-3 flex flex-col items-center justify-center transition-transform duration-300 hover:-translate-y-0.5">
+            <span id="days" class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-slateInk tabular-nums">000</span>
+            <span class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slateMuted font-medium">Days</span>
+          </div>
+
+          <!-- Hours -->
+          <div class="rounded-2xl bg-terracotta/45 border border-terracottaDeep/30 py-4 sm:py-6 px-3 flex flex-col items-center justify-center transition-transform duration-300 hover:-translate-y-0.5">
+            <span id="hours" class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-slateInk tabular-nums">00</span>
+            <span class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slateMuted font-medium">Hours</span>
+          </div>
+
+          <!-- Minutes -->
+          <div class="rounded-2xl bg-mist/85 border border-eucalyptusDeep/25 py-4 sm:py-6 px-3 flex flex-col items-center justify-center transition-transform duration-300 hover:-translate-y-0.5">
+            <span id="minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-slateInk tabular-nums">00</span>
+            <span class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slateMuted font-medium">Minutes</span>
+          </div>
+
+          <!-- Seconds -->
+          <div class="rounded-2xl bg-ivory border border-terracottaDeep/30 py-4 sm:py-6 px-3 flex flex-col items-center justify-center transition-transform duration-300 hover:-translate-y-0.5">
+            <span id="seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-terracottaDeep tabular-nums">00</span>
+            <span class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slateMuted font-medium">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Celebratory Message (Hidden until March 14, 2027 11:00 AM IST is reached) -->
+        <div id="celebration-message" class="hidden py-6 px-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-terracotta/45 text-terracottaDeep mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-slateInk mb-2">Forever Begins Today</h2>
+          <p class="font-serif italic text-lg sm:text-xl text-slateMuted max-w-md mx-auto">
+            Arpitha &amp; Sai Varun are united in love, grace, and endless tomorrow. Thank you for blessing this sacred union.
+          </p>
+        </div>
+
+        <!-- Date & Time Anchor Note -->
+        <div class="mt-7 pt-5 border-t border-eucalyptusDeep/20 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs sm:text-sm text-slateMuted">
+          <span class="inline-flex items-center gap-1.5 font-medium tracking-wide text-slateInk">
+            <svg class="w-4 h-4 text-terracottaDeep" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            Sunday, March 14, 2027 &bull; 11:00 AM IST
+          </span>
+          <span class="hidden sm:inline text-terracottaDeep">&bull;</span>
+          <span id="local-time-note" class="text-xs text-slateMuted italic"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Poetic Reflection on Love & Marriage -->
+    <section aria-label="Poetic Reflection on Love and Marriage" class="max-w-xl mx-auto animate-fade-up delay-200 px-2">
+      <blockquote>
+        <p class="font-serif italic text-xl sm:text-2xl text-slateInk/90 leading-relaxed">
+          &ldquo;Whatever our souls are made of, yours and mine are the same.&rdquo;
+        </p>
+        <footer class="mt-2.5 text-[11px] uppercase tracking-[0.24em] text-terracottaDeep font-medium">
+          &mdash; Emily Bront&euml; &bull; Two Souls, One Forever
+        </footer>
+      </blockquote>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="relative z-10 w-full py-5 text-center text-xs text-slateMuted animate-fade-up delay-300 px-4">
+    <p class="font-serif italic text-base text-slateInk/80">
+      &ldquo;I have found the one whom my soul loves.&rdquo;
+    </p>
+  </footer>
+
+  <!-- Countdown & Subtle Petal Script -->
+  <script>
+    (function () {
+      /**
+       * Target Date & Time:
+       * March 14, 2027 at 11:00:00 AM IST (UTC+05:30)
+       */
+      const TARGET_ISO = "2027-03-14T11:00:00+05:30";
+      const targetTimestamp = new Date(TARGET_ISO).getTime();
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const timerGrid = document.getElementById("timer-grid");
+      const celebrationMessage = document.getElementById("celebration-message");
+      const localTimeNote = document.getElementById("local-time-note");
+
+      // Display the user's equivalent local time subtly if outside IST
+      function setLocalTimeNote() {
+        try {
+          const targetDate = new Date(TARGET_ISO);
+          const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (userTz && userTz !== "Asia/Kolkata" && userTz !== "Asia/Calcutta") {
+            const formattedLocal = targetDate.toLocaleString(undefined, {
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+              timeZoneName: "short",
+            });
+            localTimeNote.textContent = `(${formattedLocal} your local time)`;
+          } else {
+            localTimeNote.textContent = "Indian Standard Time";
+          }
+        } catch (e) {
+          localTimeNote.textContent = "Indian Standard Time";
+        }
+      }
+
+      // Pad numbers with leading zeroes
+      function pad(num, size = 2) {
+        let s = String(num);
+        while (s.length < size) s = "0" + s;
+        return s;
+      }
+
+      // Update countdown every second
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = targetTimestamp - now;
+
+        if (distance <= 0) {
+          timerGrid.classList.add("hidden");
+          celebrationMessage.classList.remove("hidden");
+          return true;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = pad(days, days >= 100 ? 3 : 2);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+
+        return false;
+      }
+
+      // Generate gentle floating pastel petals in eucalyptus and muted terracotta
+      function createAmbientPetals() {
+        const container = document.getElementById("petals-container");
+        const pastelColors = ["#D7E2DA", "#DFC5BC", "#E6ECE8", "#C8D6CC"];
+        const petalCount = 12;
+
+        for (let i = 0; i < petalCount; i++) {
+          const petal = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          const size = Math.floor(Math.random() * 11) + 10;
+          const leftPos = Math.random() * 100;
+          const duration = Math.random() * 14 + 18;
+          const delay = Math.random() * -25;
+          const fill = pastelColors[i % pastelColors.length];
+
+          petal.setAttribute("viewBox", "0 0 24 24");
+          petal.setAttribute("width", size);
+          petal.setAttribute("height", size);
+          petal.classList.add("petal");
+          petal.style.left = `${leftPos}%`;
+          petal.style.animationDuration = `${duration}s`;
+          petal.style.animationDelay = `${delay}s`;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M12 2C12 2 5 8 5 14C5 17.866 8.134 21 12 21C15.866 21 19 17.866 19 14C19 8 12 2 12 2Z");
+          path.setAttribute("fill", fill);
+          path.setAttribute("opacity", "0.75");
+
+          petal.appendChild(path);
+          container.appendChild(petal);
+        }
+      }
+
+      // Initialize page
+      setLocalTimeNote();
+      createAmbientPetals();
+      const isComplete = updateCountdown();
+
+      if (!isComplete) {
+        const intervalId = setInterval(() => {
+          if (updateCountdown()) {
+            clearInterval(intervalId);
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>
